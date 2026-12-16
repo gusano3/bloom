@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: Sorete33/bloom
+  repo: gusano3/bloom
   branch: main
 
 media_folder: "assets/images"
