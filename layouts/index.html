@@ -4,15 +4,18 @@
 {{ $poster := .Params.hero.banner_image | default "/uploads/reel-background-poster.webp" }}
 {{ $posterWebp := partial "img-src.html" (dict "path" $poster "site" .Site "resize" "1600x") }}
 {{ $posterAvif := partial "img-src.html" (dict "path" $poster "site" .Site "resize" "1600x" "format" "avif") }}
-{{ $videoWebm := partial "asset-url.html" (dict "path" "/uploads/reel-background.webm" "site" .Site) }}
-{{ $videoMp4 := partial "asset-url.html" (dict "path" (.Params.hero.banner_video | default "/uploads/reel-background.mp4") "site" .Site) }}
+{{/* Video de fondo: si la artista sube un MP4 desde el CMS se usa ese archivo
+     (queda en /assets/images y se comprime con pre-encode.sh). Si no, se sirve el
+     reel original, que también tiene versión WebM/AV1 más liviana. */}}
+{{ $heroVideo := .Params.hero.banner_video }}
+{{ $videoMp4 := partial "video-url.html" (dict "path" ($heroVideo | default "/uploads/reel-background.mp4") "site" .Site) }}
 <section class="hero" id="hero">
   <picture>
     {{ if hasPrefix $poster "/assets/" }}<source srcset="{{ $posterAvif }}" type="image/avif">{{ end }}
     <img class="hero-poster" src="{{ $posterWebp }}" alt="" width="1080" height="1920" fetchpriority="high" decoding="async">
   </picture>
   <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="{{ $posterWebp }}">
-    <source src="{{ $videoWebm }}" type="video/webm">
+    {{ if not $heroVideo }}<source src="{{ partial "asset-url.html" (dict "path" "/uploads/reel-background.webm" "site" .Site) }}" type="video/webm">{{ end }}
     <source src="{{ $videoMp4 }}" type="video/mp4">
   </video>
   

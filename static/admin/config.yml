@@ -1,67 +1,118 @@
+# Panel de carga de la artista: https://gusano3.github.io/bloom/admin/
+# Login con token de GitHub (no hay OAuth: el backend no usa Netlify).
 backend:
   name: github
   repo: gusano3/bloom
   branch: main
+  auth_methods: ["token"]
+
+app_title: "In Bloom"
+logo:
+  src: /uploads/inbloomlogonegro.png
+  show_in_header: true
 
 media_folder: "assets/images"
 public_folder: "/assets/images"
 
 collections:
-  # Configuracion de la Pagina Principal
+  # ---------------------------------------------------------------------------
+  # Textos del sitio
+  # ---------------------------------------------------------------------------
   - name: "homepage"
     label: "Página Principal"
     icon: "home"
+    description: "Los textos del sitio: portada, biografía, reservas y preguntas frecuentes."
     files:
       - file: "content/_index.md"
         label: "Página Inicio"
         name: "index"
         fields:
           - { label: "Título del Sitio", name: "title", widget: "string" }
-          - label: "Banner Principal (Hero)"
+          - label: "Portada (Hero)"
             name: "hero"
             widget: "object"
+            collapsed: "auto"
             fields:
-              - { label: "Nombre / Encabezado", name: "heading", widget: "string" }
-              - { label: "Subtítulo / Eslógan", name: "tagline", widget: "string" }
-              - { label: "Imagen de Fondo", name: "banner_image", widget: "image", hint: "Usá JPG o PNG (sin HEIC)" }
+              - { label: "Eslogan", name: "tagline", widget: "string", required: false, hint: "Frase corta debajo del logo." }
+              - { label: "Imagen de Fondo", name: "banner_image", widget: "image", required: false, hint: "JPG o PNG vertical. Se ve mientras carga el video." }
+              - { label: "Video de Fondo", name: "banner_video", widget: "file", required: false, accept: ".mp4", hint: "MP4 vertical y sin audio. Se comprime solo al publicar. Si lo dejás vacío se usa el video actual." }
           - label: "Biografía del Artista"
             name: "bio"
             widget: "object"
+            collapsed: "auto"
             fields:
-              - { label: "Fotografía de Perfil", name: "photo", widget: "image", hint: "Usá JPG o PNG (sin HEIC)" }
-              - { label: "Especialidades", name: "specialties", widget: "list" }
+              - { label: "Fotografía de Perfil", name: "photo", widget: "image", hint: "JPG o PNG (sin HEIC)" }
+              - { label: "Especialidades", name: "specialties", widget: "list", required: false, hint: "Ej: Línea Fina, Blackwork. Se muestran como etiquetas." }
               - { label: "Descripción / Historia", name: "description", widget: "text" }
-          - label: "Datos de Reservas & Turnos"
+          - label: "Reservas & Turnos"
             name: "booking"
             widget: "object"
+            collapsed: "auto"
             fields:
               - { label: "Ubicación del Estudio", name: "location", widget: "string" }
-              - { label: "Estado de la Agenda", name: "status_notice", widget: "string" }
-              - { label: "Enlace de Contacto (WhatsApp)", name: "contact_url", widget: "string" }
+              - { label: "Estado de la Agenda", name: "status_notice", widget: "string", hint: "Ej: Agenda ABIERTA para turnos. Se muestra como cartel en la portada." }
+              - { label: "Enlace de Contacto (WhatsApp)", name: "contact_url", widget: "string", hint: "Link completo, ej: https://wa.me/5493510000000" }
           - label: "Libro Interactivo (Portada)"
             name: "book"
             widget: "object"
-            hint: "Título y foto de tapa del libro 3D de la sección Obras."
+            collapsed: "auto"
             fields:
               - { label: "Título en la Portada", name: "title", widget: "string", required: false, hint: "Ej: In Bloom — Libro de Obras 2026" }
-              - { label: "Foto de Portada (opcional)", name: "cover", widget: "image", required: false, hint: "Dejalo vacío para usar la tapa de cuero clásica (JPG o PNG, sin HEIC)" }
+              - { label: "Foto de Portada (opcional)", name: "cover", widget: "image", required: false, hint: "Vacío = tapa de cuero clásica (JPG o PNG, sin HEIC)" }
           - label: "Redes Sociales"
             name: "social"
             widget: "object"
+            collapsed: "auto"
             fields:
-              - { label: "Enlace de Instagram", name: "instagram", widget: "string" }
+              - { label: "Enlace de Instagram", name: "instagram", widget: "string", hint: "Link completo, ej: https://www.instagram.com/in.blx0m/" }
           - label: "Preguntas Frecuentes"
             name: "faq"
             widget: "list"
+            required: false
+            hint: "Desplegá cada pregunta para editarla."
             fields:
               - { label: "Pregunta", name: "question", widget: "string" }
               - { label: "Respuesta", name: "answer", widget: "text" }
 
-  # Libro de diseños (3D): cada entrada es una página y, si está disponible, un artículo en la Tienda.
-  # Se filtran las entradas de la carpeta store con categoría "Diseños".
+  # ---------------------------------------------------------------------------
+  # Obras: la galería del sitio (tatuajes, pinturas, dibujos)
+  # ---------------------------------------------------------------------------
+  - name: "obras"
+    label: "Obras"
+    label_singular: "Obra"
+    icon: "palette"
+    description: "Tatuajes, pinturas y dibujos de la galería. Para cambiar el orden, arrastrá la obra en la lista (o cambiá el número)."
+    folder: "content/portfolio"
+    format: "yaml-frontmatter"
+    extension: "md"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    reorder:
+      key: weight
+    summary: "{{title}} · {{category}}"
+    sortable_fields:
+      fields: [title, category, weight]
+    fields:
+      - { label: "Título de la Obra", name: "title", widget: "string" }
+      - { label: "Orden", name: "weight", widget: "number", required: false, hint: "Número bajo = primero. También podés arrastrar la obra en la lista." }
+      - { label: "Imagen", name: "image", widget: "image", hint: "JPG o PNG." }
+      - { label: "Video (opcional)", name: "video", widget: "file", required: false, accept: ".mp4", hint: "MP4 corto y sin audio. En la galería se reproduce solo; la imagen de arriba es el poster." }
+      - label: "Categoría"
+        name: "category"
+        widget: "select"
+        options: ["Tatuaje Curado", "Tatuaje Fresco", "Pinturas", "Dibujos"]
+        hint: "Arma los botones de filtro de la galería."
+      - { label: "Etiquetas", name: "tags", widget: "list", required: false, hint: "Ej: Línea fina, Floral, Negro y gris. Se muestran sobre la obra." }
+      - { label: "Descripción", name: "body", widget: "markdown", required: false, hint: "Texto que aparece al abrir la obra." }
+
+  # ---------------------------------------------------------------------------
+  # Libro: páginas del libro 3D (carpeta store, filtrada por category=Diseños)
+  # ---------------------------------------------------------------------------
   - name: "libro"
     label: "Libro"
+    label_singular: "Página del libro"
     icon: "menu_book"
+    description: "Las páginas del libro 3D. Si activás «¿Mostrar en la Tienda?», esa página también se vende en la web."
     folder: "content/store"
     format: "yaml-frontmatter"
     extension: "md"
@@ -72,63 +123,56 @@ collections:
       value: "Diseños"
     reorder:
       key: weight
+    sortable_fields:
+      fields: [weight, title]
     fields:
       - { label: "Título del Diseño", name: "title", widget: "string", hint: "Se muestra debajo del libro y en la tarjeta de la tienda." }
-      - { label: "Orden en el libro", name: "weight", widget: "number", required: false, hint: "Arrastrá las páginas en la lista para reordenarlas. Números bajos van primero." }
+      - { label: "Orden en el libro", name: "weight", widget: "number", required: false, hint: "Número bajo = primero. También podés arrastrar la página en la lista." }
       - { label: "Tipo de Hoja", name: "page_type", widget: "hidden", default: "soft" }
-      - { label: "Imagen", name: "image", widget: "image", hint: "Cada imagen agregada acá es una página del libro y, automáticamente, un artículo en la Tienda (Diseños). Usá JPG o PNG (sin HEIC)." }
-      - { label: "Video (opcional)", name: "video", widget: "file", required: false, hint: "MP4 corto que se reproduce en la tienda. En el libro 3D se muestra la imagen." }
+      - { label: "Imagen", name: "image", widget: "image", hint: "Cada imagen es una página del libro. JPG o PNG (sin HEIC)." }
+      - { label: "Video (opcional)", name: "video", widget: "file", required: false, accept: ".mp4", hint: "MP4 corto. En el libro se ve la imagen; el video se reproduce en la Tienda." }
       - { label: "Categoría", name: "category", widget: "hidden", default: "Diseños" }
-      - { label: "Disponible en Tienda", name: "for_sale", widget: "boolean", default: true, required: false, hint: "Activado por defecto: la página sale a la venta en la sección Diseños. Desactivá si no se vende." }
-      - { label: "Precio", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Precio en pesos, solo números. Ej: 200000 se muestra como ARS$200.000" }
-      - { label: "Enlace de Pago", name: "buy_url", widget: "string", required: false, hint: "URL de Mercado Pago u otro checkout" }
-      - { label: "Vendido", name: "sold", widget: "boolean", default: false, required: false }
+      - { label: "¿Mostrar en la Tienda?", name: "for_sale", widget: "boolean", default: true, required: false, hint: "Activado: la página sale a la venta. Desactivalo si es un tatuaje ya vendido que solo queda en el libro." }
+      - { label: "Precio", name: "price", widget: "number", value_type: "int", min: 0, required: false, before_input: "ARS$", hint: "Solo números: 200000 se ve como ARS$200.000." }
+      - { label: "Link de Pago", name: "buy_url", widget: "string", required: false, hint: "Link de Mercado Pago u otro checkout. Si está en venta y lo dejás vacío, el botón lleva a una página de error." }
+      - { label: "¿Ya se vendió?", name: "sold", widget: "boolean", default: false, required: false }
       - { label: "Descripción", name: "body", widget: "markdown", required: false }
 
-  # Portafolio / Galería de obras (tatuajes, pinturas, dibujos). No incluye diseños (van al libro).
-  - name: "portfolio"
-    label: "Portafolio"
-    icon: "palette"
-    folder: "content/portfolio"
-    format: "yaml-frontmatter"
-    extension: "md"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    reorder:
-      key: weight
-    fields:
-      - { label: "Título de la Obra", name: "title", widget: "string" }
-      - { label: "Orden", name: "weight", widget: "number", required: false, hint: "Números bajos van primero." }
-      - { label: "Imagen", name: "image", widget: "image", hint: "Usá JPG o PNG (sin HEIC)." }
-      - label: "Categoría"
-        name: "category"
-        widget: "select"
-        options: ["Tatuaje Curado", "Tatuaje Fresco", "Pinturas", "Dibujos"]
-        hint: "Los diseños del libro se administran en la pestaña Libro."
-      - { label: "Etiquetas", name: "tags", widget: "list", required: false, hint: "Ej: Línea fina, Floral, Negro y gris. Se muestran en la galería." }
-      - { label: "Descripción o Notas", name: "body", widget: "markdown", required: false }
-
-  # Tienda: todos los productos (diseños del libro + mercancía). Misma carpeta que el Libro.
-  - name: "store"
-    label: "Tienda"
+  # ---------------------------------------------------------------------------
+  # Productos: merch (carpeta store, filtrada por kind=product)
+  # ---------------------------------------------------------------------------
+  - name: "productos"
+    label: "Productos"
+    label_singular: "Producto"
     icon: "storefront"
+    description: "Calcos, prints y remeras. Se venden en la Tienda de la web cuando están disponibles."
     folder: "content/store"
     format: "yaml-frontmatter"
     extension: "md"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter:
+      field: tipo
+      value: "producto"
+    summary: "{{title}} · {{category}}"
+    sortable_fields:
+      fields: [title, category, price]
+    view_groups:
+      - { label: "Categoría", field: "category" }
+    view_filters:
+      - { label: "Vendidos", field: "sold", pattern: "true" }
     fields:
       - { label: "Título del Producto", name: "title", widget: "string" }
-      - { label: "Imagen", name: "image", widget: "image", hint: "Usá JPG o PNG (sin HEIC). Si agregás un video, esta imagen será el cartel (poster)." }
-      - { label: "Video (opcional)", name: "video", widget: "file", required: false, hint: "MP4 corto para que se reproduzca solo en la tienda. Elegilo desde el media library." }
+      - { label: "Tipo de ficha", name: "tipo", widget: "hidden", default: "producto" }
+      - { label: "Imagen", name: "image", widget: "image", hint: "JPG o PNG. Si agregás un video, esta imagen es el poster." }
+      - { label: "Video (opcional)", name: "video", widget: "file", required: false, accept: ".mp4", hint: "MP4 corto y sin audio. Se reproduce solo en la Tienda." }
       - label: "Categoría"
         name: "category"
         widget: "select"
-        default: "Calcomanías"
-        options: ["Diseños", "Tatuaje Curado", "Tatuaje Fresco", "Pinturas", "Dibujos", "Calcomanías", "Remeras", "Prints"]
-        hint: "Diseños = páginas del libro (se editan también en la pestaña Libro). Calcomanías, Remeras, Prints, etc. son productos sueltos."
-      - { label: "Disponible en Tienda", name: "for_sale", widget: "boolean", default: true, required: false }
-      - { label: "Precio", name: "price", widget: "number", value_type: "int", min: 0, required: false, hint: "Precio en pesos, solo números. Ej: 200000 se muestra como ARS$200.000" }
-      - { label: "Enlace de Pago", name: "buy_url", widget: "string", required: false, hint: "URL de Mercado Pago u otro checkout" }
-      - { label: "Vendido", name: "sold", widget: "boolean", default: false, required: false }
+        options: ["Calcomanías", "Remeras", "Prints", "Pinturas", "Dibujos"]
+        hint: "Arma los botones de filtro de la Tienda."
+      - { label: "¿Mostrar en la Tienda?", name: "for_sale", widget: "boolean", default: true, required: false }
+      - { label: "Precio", name: "price", widget: "number", value_type: "int", min: 0, required: false, before_input: "ARS$", hint: "Solo números: 200000 se ve como ARS$200.000." }
+      - { label: "Link de Pago", name: "buy_url", widget: "string", required: false, hint: "Link de Mercado Pago u otro checkout. Sin link, el botón Comprar lleva a una página de error." }
+      - { label: "¿Ya se vendió?", name: "sold", widget: "boolean", default: false, required: false }
       - { label: "Descripción", name: "body", widget: "markdown", required: false }
