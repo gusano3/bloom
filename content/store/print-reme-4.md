@@ -1,10 +1,11 @@
 ---
 title: La Casa Se Derrumba
-image: /assets/images/prints/reme4.png
-category: Prints
 tipo: producto
+image: /assets/images/prints/reme4.png
+video: ''
+category: Remeras
 for_sale: true
-price: 3000
+price: 28000
 buy_url: ''
 sold: false
 ---
