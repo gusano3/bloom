@@ -1,0 +1,32 @@
+enabled: true
+# Renders base del visor (fondo transparente). Los maneja el sitio, no el CMS.
+mockup:
+  normals: /assets/images/mockup-remera/pase-normales-camara.png
+  depth: /assets/images/mockup-remera/pase-profundidad-z.png
+# Centro vertical de la estampa dentro de la remera (0.40 = centro del pecho).
+print_center_y: 0.40
+# Paleta disponible en el visor. `gain` corrige la exposición del render por canal
+# para acercarlo al hex de la tela; se aplica una sola vez al cargar cada base.
+colors:
+  - name: Negro
+    color: "#181818"
+    image: /assets/images/mockup-remera/remera-neg.png
+    gain: [0.72, 0.72, 0.72]
+  - name: Blanco
+    color: "#f2f0eb"
+    image: /assets/images/mockup-remera/remera-bla.png
+    gain: [1.03, 1.03, 1.03]
+  - name: Rojo
+    color: "#7a2020"
+    image: /assets/images/mockup-remera/remera-roj.png
+    gain: [1.04, 0.73, 0.73]
+  - name: Verde
+    color: "#2e3f35"
+    image: /assets/images/mockup-remera/remera-ver.png
+    gain: [0.86, 0.94, 0.90]
+  - name: Azul
+    color: "#2a3245"
+    image: /assets/images/mockup-remera/remera-azu.png
+    gain: [0.83, 0.88, 0.97]
+sizes: ["S", "M", "L", "XL", "XXL"]
+note: "Vista previa ilustrativa. El color y las sombras pueden variar según la pantalla."

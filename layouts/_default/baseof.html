@@ -46,6 +46,7 @@
         <li><a href="#libro">Libro</a></li>
         <li><a href="#gallery">Obras</a></li>
         <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#remeras">Remeras</a></li>
         <li><a href="#bio">Sobre mí</a></li>
         <li><a href="#faq">Preguntas Frecuentes</a></li>
         <li><a href="#booking">Turnos &amp; Consultas</a></li>
@@ -85,7 +86,8 @@
   <!-- Main Client Script (page-flip vendor + site JS) -->
   {{ $vendor := resources.Get "js/vendor/page-flip.browser.min.js" }}
   {{ $main := resources.Get "js/main.js" }}
-  {{ $js := slice $vendor $main | resources.Concat "js/bundle.js" | resources.Minify | resources.Fingerprint }}
+  {{ $remeras := resources.Get "js/remeras.js" }}
+  {{ $js := slice $vendor $main $remeras | resources.Concat "js/bundle.js" | resources.Minify | resources.Fingerprint }}
   <script src="{{ $js.Permalink }}" defer></script>
 </body>
 

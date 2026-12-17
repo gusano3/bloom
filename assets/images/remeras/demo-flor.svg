@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <g stroke="#a33232" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 430V940"/>
+    <g transform="translate(400 380)">
+      <path d="M0 -80C46 -116 50 -174 0 -228C-50 -174 -46 -116 0 -80Z"/>
+      <path d="M0 -80C46 -116 50 -174 0 -228C-50 -174 -46 -116 0 -80Z" transform="rotate(72)"/>
+      <path d="M0 -80C46 -116 50 -174 0 -228C-50 -174 -46 -116 0 -80Z" transform="rotate(144)"/>
+      <path d="M0 -80C46 -116 50 -174 0 -228C-50 -174 -46 -116 0 -80Z" transform="rotate(216)"/>
+      <path d="M0 -80C46 -116 50 -174 0 -228C-50 -174 -46 -116 0 -80Z" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="46"/>
+      <circle cx="0" cy="-18" r="5" fill="#a33232" stroke="none"/>
+      <circle cx="17" cy="6" r="5" fill="#a33232" stroke="none"/>
+      <circle cx="-17" cy="6" r="5" fill="#a33232" stroke="none"/>
+      <circle cx="0" cy="20" r="5" fill="#a33232" stroke="none"/>
+    </g>
+    <path d="M400 740C335 735 280 690 250 615C330 618 382 660 400 740Z"/>
+    <path d="M400 820C465 815 520 770 550 695C470 698 418 740 400 820Z"/>
+    <path d="M400 900C350 895 315 865 295 815C350 818 385 845 400 900Z"/>
+  </g>
+</svg>

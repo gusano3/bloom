@@ -169,10 +169,35 @@ collections:
       - label: "Categoría"
         name: "category"
         widget: "select"
-        options: ["Calcomanías", "Remeras", "Prints", "Pinturas", "Dibujos"]
+        options: ["Calcomanías", "Prints", "Pinturas", "Dibujos"]
         hint: "Arma los botones de filtro de la Tienda."
       - { label: "¿Mostrar en la Tienda?", name: "for_sale", widget: "boolean", default: true, required: false }
       - { label: "Precio", name: "price", widget: "number", value_type: "int", min: 0, required: false, before_input: "ARS$", hint: "Solo números: 200000 se ve como ARS$200.000." }
       - { label: "Link de Pago", name: "buy_url", widget: "string", required: false, hint: "Link de Mercado Pago u otro checkout. Sin link, el botón Comprar lleva a una página de error." }
       - { label: "¿Ya se vendió?", name: "sold", widget: "boolean", default: false, required: false }
       - { label: "Descripción", name: "body", widget: "markdown", required: false }
+
+  # ---------------------------------------------------------------------------
+  # Remeras: estampas del probador (solo arte de las estampas)
+  # ---------------------------------------------------------------------------
+  - name: "remeras"
+    label: "Remeras"
+    label_singular: "Estampa"
+    icon: "checkroom"
+    description: "Las estampas que se prueban en el visor de remeras. Subí solo el arte con fondo transparente."
+    folder: "content/remeras"
+    format: "yaml-frontmatter"
+    extension: "md"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    reorder:
+      key: weight
+    sortable_fields:
+      fields: [weight, title]
+    summary: "{{title}}"
+    fields:
+      - { label: "Nombre de la Estampa", name: "title", widget: "string" }
+      - { label: "Orden", name: "weight", widget: "number", required: false, hint: "Número bajo = primero. También podés arrastrar la estampa en la lista." }
+      - { label: "Arte de la Estampa", name: "print", widget: "image", hint: "PNG o WebP con fondo transparente (no JPG ni fondo blanco). Se prueba sobre la remera." }
+      - { label: "Tamaño de la Estampa (%)", name: "print_scale", widget: "number", value_type: "int", required: false, default: 45, min: 15, max: 80, hint: "Ancho de la estampa respecto al ancho de la remera. 45 = tamaño de pecho." }
+      - { label: "Ajuste Vertical (%)", name: "print_offset_y", widget: "number", value_type: "int", required: false, default: 0, min: -25, max: 25, hint: "0 = centro del pecho. Negativo sube, positivo baja." }

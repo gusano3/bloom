@@ -732,6 +732,178 @@ h1, h2, h3, h4, .brand-font {
   color: var(--bg-primary);
 }
 
+/* Remeras Section (probador de estampas) */
+.remeras-section {
+  padding: 7rem 0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  scroll-margin-top: 6rem;
+}
+
+.remeras-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 3.5rem;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.remeras-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: radial-gradient(95% 85% at 50% 22%, #221b0e 0%, #0b0904 78%);
+  overflow: hidden;
+}
+
+#remeras-canvas {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.55));
+}
+
+.remeras-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.remeras-block {
+  min-width: 0;
+}
+
+.remeras-label {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.remeras-prints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.remeras-print {
+  width: 96px;
+  padding: 0.55rem 0.4rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.remeras-print img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+}
+
+.remeras-print span {
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.remeras-print:hover,
+.remeras-print.active {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--accent-gold), 0 0 18px var(--accent-gold-glow);
+}
+
+.remeras-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.remeras-color {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.remeras-color:hover,
+.remeras-color.active {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(218, 174, 0, 0.25);
+  transform: scale(1.08);
+}
+
+.remeras-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.remeras-size {
+  min-width: 46px;
+  padding: 0.45rem 0.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.remeras-size:hover,
+.remeras-size.active {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+.remeras-print:focus-visible,
+.remeras-color:focus-visible,
+.remeras-size:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.remeras-summary {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin: 0;
+  min-height: 1.4em;
+}
+
+.remeras-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
 /* Bio Section */
 .bio-section {
   padding: 7rem 0;
@@ -1414,6 +1586,13 @@ h1, h2, h3, h4, .brand-font {
   .nav-links a {
     font-size: 0.8rem;
   }
+  .remeras-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  #remeras-canvas {
+    max-width: 380px;
+  }
   .hero-title {
     font-size: 3.25rem;
   }
@@ -1433,7 +1612,7 @@ h1, h2, h3, h4, .brand-font {
   }
 }
 
-@media (max-width: 805px) {
+@media (max-width: 900px) {
   .nav-toggle {
     display: flex;
   }
@@ -1456,7 +1635,7 @@ h1, h2, h3, h4, .brand-font {
     transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
   }
   .nav-links.open {
-    max-height: 300px;
+    max-height: 420px;
     opacity: 1;
     padding: 0.5rem 1.5rem 1rem;
   }
@@ -1488,6 +1667,16 @@ h1, h2, h3, h4, .brand-font {
   }
   .logo-img {
     height: 28px;
+  }
+  .remeras-print {
+    width: 84px;
+  }
+  .remeras-print img {
+    width: 52px;
+    height: 52px;
+  }
+  .remeras-preview {
+    padding: 1rem;
   }
   .social-floating {
     bottom: 1rem;

@@ -1,0 +1,155 @@
+{{- $data := hugo.Data.remeras -}}
+
+{{- /* Estampas: una por página en content/remeras, ordenadas por weight */ -}}
+{{- $designs := slice -}}
+{{- range (where .Site.RegularPages "Section" "remeras").ByWeight -}}
+  {{- $page := . -}}
+  {{- with $page.Params.print -}}
+    {{- $src := . -}}
+    {{- $full := "" -}}
+    {{- $thumb := "" -}}
+    {{- if hasPrefix $src "/assets/" -}}
+      {{- with resources.Get (strings.TrimPrefix "/assets/" $src) -}}
+        {{- if in .MediaType.SubType "svg" -}}
+          {{- $fp := . | fingerprint -}}
+          {{- $full = $fp.Permalink -}}
+          {{- $thumb = $fp.Permalink -}}
+        {{- else -}}
+          {{- $full = (.Resize "1200x webp q90").Permalink -}}
+          {{- $thumb = (.Resize "240x webp q90").Permalink -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $full = partial "asset-url.html" (dict "path" $src "site" $page.Site) -}}
+        {{- $thumb = $full -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $full = partial "asset-url.html" (dict "path" $src "site" $page.Site) -}}
+      {{- $thumb = $full -}}
+    {{- end -}}
+    {{- $designs = $designs | append (dict
+      "title" $page.Title
+      "print" $full
+      "thumb" $thumb
+      "scale" ($page.Params.print_scale | default 45)
+      "offsetY" ($page.Params.print_offset_y | default 0)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Mapas compartidos del render 3D (normales en espacio de cámara y profundidad Z) */ -}}
+{{- $normals := "" -}}
+{{- with $data.mockup.normals -}}
+  {{- $src := . -}}
+  {{- if hasPrefix $src "/assets/" -}}
+    {{- with resources.Get (strings.TrimPrefix "/assets/" $src) -}}
+      {{- $normals = (.Resize "1024x png").Permalink -}}
+    {{- else -}}
+      {{- $normals = partial "asset-url.html" (dict "path" $src "site" $.Site) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $normals = partial "asset-url.html" (dict "path" $src "site" $.Site) -}}
+  {{- end -}}
+{{- end -}}
+{{- $depth := "" -}}
+{{- with $data.mockup.depth -}}
+  {{- $src := . -}}
+  {{- if hasPrefix $src "/assets/" -}}
+    {{- with resources.Get (strings.TrimPrefix "/assets/" $src) -}}
+      {{- $depth = (.Resize "1024x png").Permalink -}}
+    {{- else -}}
+      {{- $depth = partial "asset-url.html" (dict "path" $src "site" $.Site) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $depth = partial "asset-url.html" (dict "path" $src "site" $.Site) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Colores: cada uno con su render base optimizado y su corrección de color */ -}}
+{{- $colors := slice -}}
+{{- range $data.colors -}}
+  {{- $img := "" -}}
+  {{- with .image -}}
+    {{- $src := . -}}
+    {{- if hasPrefix $src "/assets/" -}}
+      {{- with resources.Get (strings.TrimPrefix "/assets/" $src) -}}
+        {{- $img = (.Resize "1200x webp q90").Permalink -}}
+      {{- else -}}
+        {{- $img = partial "asset-url.html" (dict "path" $src "site" $.Site) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $img = partial "asset-url.html" (dict "path" $src "site" $.Site) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $img -}}
+    {{- $colors = $colors | append (dict
+      "name" .name
+      "color" (.color | default "#f2f0eb")
+      "image" $img
+      "gain" (.gain | default (slice 1 1 1))
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sizes := $data.sizes | default (slice "S" "M" "L" "XL") -}}
+{{- $printCenterY := $data.print_center_y | default 0.4 -}}
+
+{{- if and $data.enabled (gt (len $designs) 0) (gt (len $colors) 0) -}}
+<section class="remeras-section" id="remeras">
+  <div class="container">
+    <h2 class="section-title script">Remeras</h2>
+    <p class="section-subtitle">Probá las estampas en los colores disponibles</p>
+
+    <div class="remeras-grid">
+      <div class="remeras-preview">
+        <canvas id="remeras-canvas" width="1200" height="1500" aria-label="Vista previa de la remera"></canvas>
+      </div>
+
+      <div class="remeras-controls">
+        <div class="remeras-block">
+          <h3 class="remeras-label">Estampa</h3>
+          <div class="remeras-prints" id="remeras-prints">
+            {{- range $i, $d := $designs }}
+            <button type="button" class="remeras-print{{ if eq $i 0 }} active{{ end }}" data-index="{{ $i }}" title="{{ $d.title }}">
+              <img src="{{ $d.thumb }}" alt="{{ $d.title }}" width="64" height="64" loading="lazy" decoding="async">
+              <span>{{ $d.title }}</span>
+            </button>
+            {{- end }}
+          </div>
+        </div>
+
+        <div class="remeras-block">
+          <h3 class="remeras-label">Color</h3>
+          <div class="remeras-colors" id="remeras-colors">
+            {{- range $i, $c := $colors }}
+            <button type="button" class="remeras-color{{ if eq $i 0 }} active{{ end }}" data-index="{{ $i }}" style="--swatch: {{ $c.color }}" title="{{ $c.name }}" aria-label="{{ $c.name }}"></button>
+            {{- end }}
+          </div>
+        </div>
+
+        <div class="remeras-block">
+          <h3 class="remeras-label">Talle</h3>
+          <div class="remeras-sizes" id="remeras-sizes">
+            {{- range $i, $s := $sizes }}
+            <button type="button" class="remeras-size{{ if eq $i 0 }} active{{ end }}" data-index="{{ $i }}">{{ $s }}</button>
+            {{- end }}
+          </div>
+        </div>
+
+        <p class="remeras-summary" id="remeras-summary"></p>
+        {{- with $data.note }}
+        <p class="remeras-note">{{ . }}</p>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="remeras-config">{{ (dict
+    "colors" $colors
+    "sizes" $sizes
+    "designs" $designs
+    "normals" $normals
+    "depth" $depth
+    "printCenterY" $printCenterY
+  | jsonify) | safeJS }}</script>
+</section>
+{{- end -}}
