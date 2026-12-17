@@ -1,7 +1,7 @@
 ---
-title: Estampa de ejemplo
+title: Sala Roja X I.A
 weight: 1
-print: /assets/images/remeras/demo-flor.svg
-print_scale: 34
+print: /assets/images/signal-2026-09-23-15-28-35-090_016.jpg
+print_scale: 43
 print_offset_y: -2
 ---
